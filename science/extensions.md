@@ -156,3 +156,7 @@ Its outcome is uniform on the affine coset
 The coset is nonempty by nondegeneracy of the symplectic pairing and linearity of the weighted character. It is $`L`$ exactly when the weighted character vanishes. In particular common-mode changes to the eigencharacters cancel. If the remaining weighted drift is nonzero, the coset is disjoint from $`L`$ and every label from this measurement is invalid for the promised task. The qubit four-copy version satisfies the analogous condition on the sum mod two of the relative sign characters with respect to one common signed reference; the reference sign itself cancels in the fourth power. This is why the exact copy theorem charges identical copies within one fresh packet, not arbitrary unrelated state preparations, even if their unsigned groups agree. It is not a general impossibility theorem for all measurements on a differential-drift source.
 
 [Return to the scientific account](README.md).
+
+## Separate prime-power primitive extraction
+
+A distinct integer-ring extension proves four-copy small-system primitive witnesses, an arbitrary-POVM obstruction for dimension eight and five or more sites, and a direct five-copy sampler over powers of two. See [Primitive extraction](primitive-extraction.md) and [its converse](primitive-converse.md).

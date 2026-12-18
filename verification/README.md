@@ -52,3 +52,19 @@ The earlier lines report the finite-field weight witnesses for the ten odd prime
 ## Scope
 
 These are finite consistency checks for the constructions, moment inequalities and probability conventions. The general arbitrary-POVM converse, nonabstaining optimum below the onset, saturation by a covariant pretty-good measurement and resource bounds rely on the analytical proofs in [the scientific account](../science/README.md). In particular, the script does not construct an exponential-size pretty-good measurement or optimize joint conclusive success for multiple qudits at and above the onset. The one-qudit Gram check tests the spectral formula in [the conclusive-success refinement](../science/extensions.md#2-exact-unambiguous-conclusive-probability-on-one-qudit); the analytical reciprocal-frame argument establishes its optimality. Its uniform-sampling test explicitly includes the identity outcome. It does not interpret that outcome as a valid nonzero generator or assert deterministic exact nonzero recovery.
+
+## Primitive-label checks
+
+The prime-power extension has three independent finite checks, separate from the prime-dimensional suite above. Python 3 with NumPy installed is needed for the second script; the other two use only the standard library. From the repository root:
+
+```sh
+python3 verification/verify_primitive_n1.py
+python3 verification/verify_primitive_n2.py
+python3 verification/verify_primitive_span.py
+```
+
+- **One qudit at dimension eight.** Enumerate the 12 free lines and all 96 signed states by support and eigenphase recurrence. Check both half-period fourth-copy amplitudes coincide for all 88 states outside the computational line.
+- **Two qudits at dimension eight.** Enumerate all 960 free maximal isotropic modules through Fourier, phase and SUM actions, and their 61,440 signed states by Weyl recurrences. The polynomial witness vanishes exactly for the 60,672 wrong-label states; the calculation uses integer arithmetic in the cyclotomic basis with eighth power of the primitive sixteenth root equal to minus one, without tolerance. The independent proof treats entangled as well as product states.
+- **Span and five-copy coefficients.** Verify the full ordered-tuple identity for the six affine classes of a binary four-dimensional space by rational enumeration. Check coefficient sums and square congruences in the five-copy lift through exponent 64.
+
+The proofs in [primitive extraction](../science/primitive-extraction.md) and [its converse](../science/primitive-converse.md), rather than finite enumeration, establish the general stated claims. In particular the span certificate's orbit proof holds at every size covered by the theorem, and the lifting proof holds for every exponent at least three. The one- and two-site conclusive probabilities are achievable guarantees, not asserted optima.

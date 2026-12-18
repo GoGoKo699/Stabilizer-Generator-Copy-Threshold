@@ -1,6 +1,6 @@
 # Learning milestones
 
-Thirty milestones form one dependency-ordered route. The first ten are background/preliminaries, the remaining twenty trace the scientific narrative from the operational question to construction, converse, sharpness, implementation and scope. The selected textbook is Daniel Gottesman's 2024 draft; use the [source bridge](GOTTESMAN_BRIDGE.md) for version and section references. Each milestone specifies a question and the understanding needed to answer it, not a record of a learner's performance.
+Thirty milestones form one dependency-ordered route. The first ten are background/preliminaries, the remaining twenty trace the scientific narrative from the operational question to construction, converse, sharpness, implementation and scope. The selected textbook is John Watrous's The Theory of Quantum Information (2018); use the [source bridge](WATROUS_BRIDGE.md) for version and section references. Each milestone specifies a question and the understanding needed to answer it, not a record of a learner's performance.
 
 ## Background and preliminaries (1–10)
 
@@ -9,49 +9,49 @@ Thirty milestones form one dependency-ordered route. The first ten are backgroun
 - **Understanding target:** Work with computational labels in the field of size $`p`$ and understand modular arithmetic for labels.
 - **Dependency:** None.
 - **Connection:** The field structure later controls which copy coefficients can cancel Weyl phases.
-- **Reference:** [Model](../science/model.md); Gottesman §8.1.1.
+- **Reference:** [Model](../science/model.md); Watrous §4.1.2 for Weyl foundations.
 
 ### 2. Shift, clock and commutation
 - **Question:** How do the shift and phase operators act, and why does their order matter?
 - **Understanding target:** Derive the scalar commutation phase by applying the two operators in opposite orders to a basis state.
 - **Dependency:** 1.
 - **Connection:** The commutation phase becomes the symplectic pairing of labels.
-- **Reference:** [Model](../science/model.md); Gottesman §§3.2, 8.1.1.
+- **Reference:** [Model](../science/model.md); Watrous §4.1.2 for Weyl foundations.
 
 ### 3. Unsigned Weyl labels
 - **Question:** What information is lost on quotienting the Pauli group by its scalar phases?
 - **Understanding target:** Represent every direction by a vector in a $`2n`$-dimensional vector space and separate a direction from an eigenvalue.
 - **Dependency:** 2.
 - **Connection:** The required output is a direction; it is not a signed Pauli generator.
-- **Reference:** [Model](../science/model.md); Gottesman §§3.5, 8.1.1.
+- **Reference:** [Model](../science/model.md); Watrous §4.1.2 for Weyl foundations.
 
 ### 4. Symplectic orthogonality
 - **Question:** What geometric condition means that two Weyl directions commute?
 - **Understanding target:** Compute the alternating pairing and identify orthogonal complements.
 - **Dependency:** 3.
 - **Connection:** Isotropy encodes joint measurability and the project's Fourier-support calculation.
-- **Reference:** [Model](../science/model.md); Gottesman §§3.5, 8.1.1.
+- **Reference:** [Model](../science/model.md); Watrous §4.1.2 for Weyl foundations.
 
 ### 5. Pure stabilizers as maximal isotropic subspaces
 - **Question:** Why does a pure stabilizer state have $`p^n`$ unsigned stabilizer labels?
 - **Understanding target:** Relate a maximal commuting Pauli group to its one-dimensional compatible eigenspace, and recognize that its unsigned subspace is its own symplectic orthogonal complement.
 - **Dependency:** 4.
 - **Connection:** These facts determine both the successful labels and the identity probability.
-- **Reference:** [Model](../science/model.md); Gottesman §§3.3, 8.2.
+- **Reference:** [Model](../science/model.md); Watrous §4.1.2 for Weyl foundations.
 
 ### 6. Different sign assignments, same subspace
 - **Question:** Can two orthogonal states have the same unsigned stabilizer group?
 - **Understanding target:** Identify the compatible eigenvalue assignments on a fixed maximal commuting subgroup; distinguish them from the subspace itself.
 - **Dependency:** 5.
 - **Connection:** Unknown signs must not shift the extractable label distribution.
-- **Reference:** [Model](../science/model.md); Gottesman §§3.3, 8.2.
+- **Reference:** [Model](../science/model.md); Watrous §4.1.2 for Weyl foundations.
 
 ### 7. Clifford action
 - **Question:** How can a known Clifford transform an arbitrary nonzero label into a standard phase direction?
 - **Understanding target:** Explain how commutation-preserving linear changes of symplectic labels are realized by Clifford gates and how Pauli conjugation adjusts eigenvalues.
 - **Dependency:** 4–6.
 - **Connection:** Symplectic symmetry reduces the lower-bound calculation to the first site and later makes Bayes optimality uniform over inputs.
-- **Reference:** [Converse](../science/converse.md); Gottesman §§6.1, 8.4.
+- **Reference:** [Converse](../science/converse.md); Watrous §4.1.2 for Weyl foundations.
 
 ### 8. Weyl expectations of stabilizer states
 - **Question:** Why do Weyl operators outside the stabilizer have zero expectation?
@@ -72,7 +72,7 @@ Thirty milestones form one dependency-ordered route. The first ten are backgroun
 - **Understanding target:** Express an outcome probability by the trace pairing of an effect and a density matrix; use linearity and positivity to transfer an operator inequality to every effect.
 - **Dependency:** 1, 6.
 - **Connection:** A positive-semidefinite order bound on two ensemble moments will constrain all packet measurements, not just circuits built from Clifford gates.
-- **Reference:** [Converse](../science/converse.md).
+- **Reference:** [Converse](../science/converse.md); Watrous §2.3.1.
 
 ## Scientific narrative (11–30)
 
@@ -116,14 +116,14 @@ Thirty milestones form one dependency-ordered route. The first ten are backgroun
 - **Understanding target:** Verify all-one coefficients in characteristic three and the coefficients from a nontrivial cubic root of unity in the other allowed fields; reduce the forbidden three-copy equation to a quadratic in the ratio of two coordinates.
 - **Dependency:** 1, 14.
 - **Connection:** The multiplicative group of the field controls which smallest weighted sampler exists.
-- **Reference:** [Construction](../science/construction.md); [worked bridge examples](GOTTESMAN_BRIDGE.md).
+- **Reference:** [Construction](../science/construction.md); [worked bridge examples](WATROUS_BRIDGE.md).
 
 ### 17. A four-copy solution for remaining odd primes
 - **Question:** How does a fourth coordinate make the coefficient conditions solvable?
 - **Understanding target:** Reduce the linear constraint to a three-variable homogeneous quadratic and understand the nonzero-solution argument; verify an explicit witness for the five-level case.
 - **Dependency:** 14, 16.
 - **Connection:** The exact existence result completes the odd-prime constructive onset at three or four copies.
-- **Reference:** [Construction](../science/construction.md); [bridge](GOTTESMAN_BRIDGE.md).
+- **Reference:** [Construction](../science/construction.md); [bridge](WATROUS_BRIDGE.md).
 
 ### 18. The exceptional binary convention
 - **Question:** Why should qubit Pauli phases be treated separately rather than substituting $`p=2`$ in an odd-prime Weyl formula?
@@ -174,44 +174,44 @@ Thirty milestones form one dependency-ordered route. The first ten are backgroun
 - **Connection:** The singleton blocks prove positive-semidefinite domination by the negative ensemble, which applies to arbitrary quantum effects.
 - **Reference:** [Converse](../science/converse.md).
 
-### 25. Binary phase averaging and the three-copy obstruction
-- **Question:** Which finite phase average gives the analogous lower bound for qubits?
-- **Understanding target:** Average the four equatorial Pauli eigenstates in the tensor-power computational basis, identify the surviving Hamming-weight blocks for at most three copies and isolate both all-equal tuples.
-- **Dependency:** 18, 21–22, 24.
-- **Connection:** Qubit extraction has its own lower-bound proof consistent with the four-copy upper circuit.
-- **Reference:** [Converse](../science/converse.md).
+### 25. Binary obstruction, twirl and posterior bound
+- **Question:** How does the local moment-fiber inequality constrain reporting on the full prime stabilizer ensemble?
+- **Understanding target:** For qubits average the four equatorial eigenstates to obtain singleton extreme fibers through three copies. In the prime cases, average the local inequality over Clifford symmetries fixing the label. Convert PSD order into an outcome-likelihood ratio and combine it with the prior to obtain $`(1+p^{n+1-k})^{-1}`$.
+- **Dependency:** 18, 21–24.
+- **Connection:** The ensuing posterior bound applies to every declared label even with arbitrary POVMs and abstention.
+- **Reference:** [Converse](../science/converse.md); Watrous §2.3.1.
 
-### 26. Twirl to the full negative ensemble
-- **Question:** Why does a local moment inequality survive averaging over all negative stabilizers?
-- **Understanding target:** Show the symplectic maps fixing the candidate label are transitive on the Lagrangians not containing it; combine them with Pauli phase translations and average a local inequality.
-- **Dependency:** 7, 21–25.
-- **Connection:** The known-coordinate calculation becomes a dimension-dependent full-prior operator inequality.
-- **Reference:** [Converse](../science/converse.md).
+### 26. Exact saturation, minimax and certainty
+- **Question:** Which guarantees are optimal, and can any finite packet yield certain nonzero success?
+- **Understanding target:** Track compatible-character overlap moments and ensemble normalization to see the conditional and always-output attainments below onset, and Clifford symmetry giving a worst-input guarantee. Explain why nonorthogonal stabilizers with complementary groups prohibit deterministic certainty on every run.
+- **Dependency:** 13, 21–25.
+- **Connection:** Sharpness closes the prime-dimensional theorem before extending its arithmetic promise.
+- **Reference:** [Converse](../science/converse.md); [Extensions](../science/extensions.md).
 
-### 27. Posterior upper bound for any outcome
-- **Question:** How does the operator inequality imply exponentially small correctness beneath onset?
-- **Understanding target:** Convert the operator order to an outcome-likelihood ratio via positivity, combine it with prior odds, and obtain $`(1+p^{n+1-k})^{-1}`$ for the posterior of any announced nonzero label. Understand why summing accepted outcomes preserves the bound.
-- **Dependency:** 10, 12–13, 21, 26.
-- **Connection:** Even allowing arbitrary POVMs and abstention cannot yield a positive-probability universally error-free announcement below onset.
-- **Reference:** [Converse](../science/converse.md).
+### 27. Integer-ring primitive output
+- **Question:** Why does a nonzero label cease to be the same as a primitive label at dimension eight?
+- **Understanding target:** For $`d=2^e`$, distinguish the integer ring from a field, identify odd coordinates as primitive, and show that a free maximal isotropic module is a direct summand with nonprimitive portion exactly twice the module.
+- **Dependency:** 3–8, 11–12.
+- **Connection:** The different output promise requires its own construction and converse, and a uniform module sample fails with probability $`2^{-n}`$.
+- **Reference:** [Primitive extraction](../science/primitive-extraction.md); Watrous §4.1.2 for discrete Weyl operators.
 
-### 28. Exact saturation and minimax symmetry
-- **Question:** Is the subcritical bound genuinely optimal, including when an answer is required every run?
-- **Understanding target:** Track compatible-character overlap moments, quotient Lagrangian intersections, and equality on the positive support. Use the ensemble-normalized measurement and Clifford covariance to turn the Bayes equality into a worst-input equality. Compare with the simpler unanimity test that attains the conditional bound with abstention.
-- **Dependency:** 6–7, 13, 21–27.
-- **Connection:** Sharpness distinguishes the full theorem from a one-sided impossibility or a heuristic likelihood argument.
-- **Reference:** [Converse](../science/converse.md).
+### 28. Small-system primitive witnesses
+- **Question:** How can a general four-copy POVM produce primitive labels even when a four-copy scalar-character architecture does not exist?
+- **Understanding target:** Prove equality of the paired fourth powers for states not belonging to the candidate one-site line, then build the orthogonal witness projectors. For two sites derive the signed quartic difference and its squared overlap $`3/16`$; use the order-two shift relations for exclusion including entangled states.
+- **Dependency:** 7, 10, 27.
+- **Connection:** These probabilities give constructive small-system lower bounds, not the uniform guarantee in size and dimension.
+- **Reference:** [Primitive extraction](../science/primitive-extraction.md); Watrous §7.1.1.
 
-### 29. What cannot be guaranteed for any finite packet
-- **Question:** Why is deterministic nonzero certainty impossible for every finite packet size?
-- **Understanding target:** Select two stabilizer states with complementary unsigned Lagrangians and nonzero overlap; recognize that disjoint correct-output sets and certain success would perfectly distinguish their finite tensor powers, contradicting nonorthogonality.
-- **Dependency:** 5, 11–12, 20.
-- **Connection:** The unambiguous onset theorem must not be mistaken for a deterministic-certainty threshold.
-- **Reference:** [Model](../science/model.md); [Extensions](../science/extensions.md).
+### 29. Wrong-label span and arbitrary-POVM no-go
+- **Question:** Why does four-copy unambiguous extraction become impossible for dimension eight and at least five sites?
+- **Understanding target:** Use diagonal phase averaging to constrain the ordered tuples, isolate affine binary spaces by Hadamard characters, group the tuples into six invariant classes, and evaluate the exact span certificate. Apply positivity of a measurement effect to show it annihilates the target state too.
+- **Dependency:** 10, 23–24, 27–28.
+- **Connection:** A span inclusion rules out any measurement, not merely one coefficient-vector construction.
+- **Reference:** [Primitive converse](../science/primitive-converse.md); Watrous §§2.3.1, 7.1.1; [verification](../verification/README.md#primitive-label-checks).
 
-### 30. Synthesis and scientific frontier
-- **Question:** Which claims are established exactly and which resource models require separate analysis?
-- **Understanding target:** Reproduce the arithmetic threshold, the subcritical optimum, and the exact sampler with identity flag. Explain why they do not alone determine the optimal above-onset always-output success, a complete learning algorithm's total cost, general composite local dimension, or performance on imperfect packets; understand any scoped bounds for imperfect inputs stated in the scientific account.
-- **Dependency:** 11–29.
-- **Connection:** Separate the attained one-packet measurement capability from open extensions and independently defined resource questions.
-- **Reference:** [Model](../science/model.md); [Extensions](../science/extensions.md); [finite verification](../verification/README.md).
+### 30. Direct five-copy sampler and the learning boundary
+- **Question:** Which new primitive-output threshold is exact, and what does it leave open?
+- **Understanding target:** Lift the zero-sum weights $`(1,1,1,3,-6)`$ with square sum zero modulo twice the local dimension; derive the centered Fourier distribution and success $`1-2^{-n}`$. Combine with the large-system obstruction to obtain the exact first positive packet size at dimension eight and at least five sites. Keep other sizes, nonprimitive outputs and complete sequential learning separate.
+- **Dependency:** 14–15, 26–29.
+- **Connection:** Unlike the restricted scalar-character learning-width bound, the converse for this task covers unrestricted effects; the direct upper does not require a baseline or conjugated copy.
+- **Reference:** [Primitive extraction](../science/primitive-extraction.md); [Sister learning account](https://github.com/GoGoKo699/Qudit-Stabilizer-Learning-Cost/blob/main/science/primitive_extraction.md); [finite verification](../verification/README.md).
