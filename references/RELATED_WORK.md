@@ -17,12 +17,21 @@ In contrast, the present receiver obtains a centered uniform direction directly 
 
 Hayashi and Lu's [partial stabilizer learning](https://arxiv.org/abs/2609.13923) concerns fixed commuting constraints and complementary signed reports, whereas their [exact identification crossover](https://arxiv.org/abs/2610.00266) treats identification of the entire stabilizer state. Neither task is the same as producing one unspecified unsigned nonzero label from a constant packet.
 
-The [educational anchor](../learning/GOTTESMAN_BRIDGE.md) is Daniel Gottesman's 2024 textbook draft. It teaches the Weyl/stabilizer and Clifford framework, not the direct-packet threshold proved here.
+The [educational anchor](../learning/WATROUS_BRIDGE.md) is John Watrous, *The Theory of Quantum Information* (2018). It teaches general quantum measurements, Weyl operators and symmetric tensor spaces, not the new packet thresholds.
+
+## Integer prime-power extension and the sister learning task
+
+The [primitive-output extension](../science/primitive-extraction.md) works over the integer ring of dimension equal to a power of two, with free maximal isotropic modules. It differs from the prime nonzero-label theorem; finite-field results do not transfer automatically. The [span obstruction](../science/primitive-converse.md) for four fresh copies at dimension eight and five or more sites is an all-POVM converse. At one and two sites the positive four-copy witnesses need not be scalar-character measurements; a direct five-copy centered character sampler succeeds with probability tending to one for increasing site count at any integer power-of-two dimension at least eight.
+
+[Allcock et al., arXiv:2510.06848v3](https://arxiv.org/html/2510.06848v3), Result 4 and Corollary 54, give full arbitrary-dimension learning with linear-in-site-count samples and at most eight simultaneous copies. This is not the present fresh-packet primitive-output task.
+
+The related [Qudit Stabilizer Learning Cost](https://github.com/GoGoKo699/Qudit-Stabilizer-Learning-Cost) project uses a restricted scalar-character coherent-block architecture for full learning with classical baseline subtraction. Its five-copy restriction for dimensions divisible by eight by itself neither implies the all-POVM single-output converse nor supplies the same fresh-packet upper bound. The new upper enforces zero sum and square sum divisible by twice the dimension to cancel unknown eigenphases and center the direct output. The companion [learning-side explanation](https://github.com/GoGoKo699/Qudit-Stabilizer-Learning-Cost/blob/main/science/primitive_extraction.md) keeps the models separate. Neither result is an unrestricted lower bound on complete learning with older classical observations.
 
 ## Claimed contribution
 
 - The finite-prime arithmetic onset for unambiguous one-packet nonzero extraction.
 - A sharp exact subcritical optimum over unrestricted measurements, including a postselection confidence limit.
 - An explicit constant-width direct Clifford receiver, with the inherited cases and character measurement mechanism credited above.
+- Small-system four-copy witnesses over powers of two and an exact five-copy onset at dimension eight for five or more sites under the free-module primitive-output promise.
 
 The comparison is targeted to the closest inspected results and is not a comprehensive priority certification.

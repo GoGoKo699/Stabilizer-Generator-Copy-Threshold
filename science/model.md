@@ -91,5 +91,5 @@ The onset concerns **unambiguous nonzero reports with possible failure**, not pe
 
 ## Scope of the result
 
-The theorems price the number of identical physical copies in one fresh packet for this one classical output. They do not give a lower bound on total copies or coherent memory in multi-packet adaptive learning, where later output decisions can exploit accumulated state-dependent classical records. They also do not assume a free method for producing the unknown state or a guarantee of state purity under noise. The field argument uses prime local dimensions; prime powers and other composite dimensions are not covered by the claimed optimality theorem.
+The theorems price the number of identical physical copies in one fresh packet for this one classical output. They do not give a lower bound on total copies or coherent memory in multi-packet adaptive learning, where later output decisions can exploit accumulated state-dependent classical records. They also do not assume a free method for producing the unknown state or a guarantee of state purity under noise. The field argument uses prime local dimensions; prime powers and other composite dimensions are not covered by these prime-dimensional optimality theorems. For integer powers of two and primitive output labels, see the [separate model and threshold](primitive-extraction.md).
 

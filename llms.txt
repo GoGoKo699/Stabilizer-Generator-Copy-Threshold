@@ -9,10 +9,12 @@
 - [Construction](science/construction.md): weighted Weyl commuting representation, Fourier character sampling, native Clifford circuit and resources.
 - [Converse](science/converse.md): arithmetic obstruction, conditional ensemble PSD dominance, sharp finite-size optimum, nonorthogonality.
 - [Extensions](science/extensions.md): one-qudit sharp conclusive probability, packet perturbation, and larger-budget conclusions and limitations.
+- [Primitive extraction](science/primitive-extraction.md): integer powers of two, free maximal isotropic modules, small-system witnesses, five-copy sampler.
+- [Primitive converse](science/primitive-converse.md): exact arbitrary-POVM span obstruction at d=8, n≥5.
 - [Related work](references/RELATED_WORK.md): comparison and attribution; [bibliography](references/references.bib).
 
 ## Learning and reproduction
-- [Gottesman bridge](learning/GOTTESMAN_BRIDGE.md): one educational source, links and worked examples.
+- [Watrous bridge](learning/WATROUS_BRIDGE.md): one educational source, links and worked examples.
 - [Thirty milestones](learning/MILESTONES.md): background and narrative route.
 - [Verification](verification/README.md): commands, scope and interpretation of finite checks.
 
