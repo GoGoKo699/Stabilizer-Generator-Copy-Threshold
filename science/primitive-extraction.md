@@ -71,15 +71,19 @@ The independent [exact integer check](../verification/verify_primitive_n2.py) us
 ## Direct five-copy sampler
 
 This upper bound is for primitive extraction itself, not merely an application of the scalar-character learner with a classical baseline. For every $`d=2^e`$, $`e\ge3`$, there exist five integer coefficients with
+
 ```math
 a_1=1,\qquad\sum_i a_i=0,\qquad\sum_i a_i^2=0\pmod{2d}.
 ```
+
 Start with $`(1,1,1,3,-6)`$, whose square sum is 48. Whenever the sum of squares is divisible by $`2^{k+1}`$ for $`k\ge3`$, adjust one odd coefficient other than the first by $`2^k`$ and the even coefficient by $`-2^k`$, if needed. The change in the square sum is $`2^{k+1}(a_{\rm odd}-a_{\rm even})+2^{2k+1}`$, toggling the next bit and preserving all lower bits, the integer sum, and the first coefficient. This gives the desired tuple by induction.
 
 For $`x=(v,w)`$, jointly measure the commuting ordinary representation $`U_x=\bigotimes_i P_{a_i x}`$. It has ordinary multiplication because the multiplication defects cancel modulo $`d`$. On a free pure stabilizer with module $`L`$, if $`x\notin L`$ then $`P_x`$ has zero expectation (a noncommuting stabilizer eigenoperator supplies a nontrivial commutator), and $`a_1=1`$ forces the tensor-character moment to vanish. If $`x\in L`$, use
+
 ```math
 P_{a x}=P_x^a\,\omega^{-a(a-1)v\cdot w/2}
 ```
+
 for integer $`a`$, with $`\omega=e^{2\pi i/d}`$. The eigenvalue contributions cancel because $`\sum_i a_i=0`$, and the scalar phases cancel because $`\sum_i a_i(a_i-1)`$ is divisible by $`2d`$. Therefore the moment is exactly $`\mathbf 1_L(x)`$, and the Fourier character measurement is uniform on $`L^\perp=L`$, identified with Weyl labels by the symplectic pairing. A uniform sample from this free rank-$`n`$ module is primitive with probability $`1-2^{-n}`$, since the nonprimitive labels are exactly $`2L`$. This uses independence of the module generators modulo two, as above. Hence the minimum allowed fresh packet size is exactly five at $`d=8,n\ge5`$: a smaller packet could be padded with unused copies to violate the four-copy no-go.
 
 ## Relation to the full-learning architecture
