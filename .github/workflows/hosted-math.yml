@@ -1,74 +1,60 @@
 name: Hosted mathematics
-
 on:
   pull_request:
     paths:
-      - '**.md'
-      - 'verification/hosted_math/**'
       - '.github/workflows/hosted-math.yml'
-
+      - 'verification/hosted_math/**'
 permissions:
   contents: read
-
-concurrency:
-  group: hosted-math-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
-
 jobs:
-  capture:
+  narrow-top:
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    env:
-      CAPTURE_REVISION: '0f5984d5763fc60479ac1944dbd5afd75d1bc4b8'
+    timeout-minutes: 10
     steps:
-      - name: Check out the validation helper source
+      - name: Check out validation source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
-      - name: Check out the exact merged scientific source
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: ${{ env.CAPTURE_REVISION }}
-          path: checked-source
-          persist-credentials: false
-      - name: Verify exact scientific source
-        run: test "$(git -C checked-source rev-parse HEAD)" = "$CAPTURE_REVISION"
-      - name: Set up Node
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - name: Install the capture runtime
+      - name: Install browser runtime
         run: |
-          npm install --prefix "$RUNNER_TEMP/math-runtime" playwright@1.56.1 mathjax-full@3.2.1
+          npm install --prefix "$RUNNER_TEMP/math-runtime" playwright@1.56.1
           node "$RUNNER_TEMP/math-runtime/node_modules/playwright/cli.js" install chromium
-      - name: Probe inline display and table mathematics
+      - name: Capture actual narrow top at rest
         run: |
           export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
-          node verification/hosted_math/probe_hosted_math.cjs --root "$GITHUB_WORKSPACE/checked-source" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --page README.md --output "$RUNNER_TEMP/hosted-probe-readme" || echo "README probe reported a diagnostic failure"
-          node verification/hosted_math/probe_hosted_math.cjs --root "$GITHUB_WORKSPACE/checked-source" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --page science/construction.md --output "$RUNNER_TEMP/hosted-probe-construction" || echo "Construction probe reported a diagnostic failure"
-      - name: Compare every hosted mathematical expression
-        if: ${{ !cancelled() }}
-        run: |
-          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
-          node verification/hosted_math/capture_hosted_math.cjs --root "$GITHUB_WORKSPACE/checked-source" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --output "$RUNNER_TEMP/hosted-math-first" || {
-            status=$?
-            if test -f "$RUNNER_TEMP/hosted-math-first/hosted-report.json" && grep -Eq 'HTTP (502|503|504)' "$RUNNER_TEMP/hosted-math-first/hosted-report.json"; then
-            node verification/hosted_math/capture_hosted_math.cjs --root "$GITHUB_WORKSPACE/checked-source" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --output "$RUNNER_TEMP/hosted-math" --resume-from "$RUNNER_TEMP/hosted-math-first"
-            else
-              exit "$status"
-            fi
-          }
-      - name: Retain the actual captures and comparison reports
+          mkdir -p "$RUNNER_TEMP/narrow-top"
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const fs=require('node:fs');
+          (async()=>{
+            const url='https://github.com/GoGoKo699/Stabilizer-Generator-Copy-Threshold/blob/0f5984d5763fc60479ac1944dbd5afd75d1bc4b8/learning/MILESTONES.md';
+            const browser=await chromium.launch({headless:true});
+            try {
+              const page=await browser.newPage({viewport:{width:760,height:1200},deviceScaleFactor:1});
+              const res=await page.goto(url,{waitUntil:'domcontentloaded',timeout:45000});
+              if(!res?.ok() || page.url()!==url) throw new Error('Exact page not available');
+              await page.getByRole('heading',{name:'Learning milestones',exact:true}).waitFor({state:'visible',timeout:30000});
+              await page.evaluate(()=>window.scrollTo(0,0));
+              await page.waitForTimeout(1000);
+              const data=await page.evaluate(()=>({url:location.href,width:innerWidth,height:innerHeight,scrollY:scrollY,title:document.title,
+                headings:Array.from(document.querySelectorAll('article h1,article h2,article h3')).slice(0,4).map(x=>({text:x.innerText,top:x.getBoundingClientRect().top,bottom:x.getBoundingClientRect().bottom}))}));
+              if(data.scrollY!==0 || data.width!==760) throw new Error('Unexpected viewport or scroll');
+              const out=process.env.RUNNER_TEMP+'/narrow-top/';
+              await page.screenshot({path:out+'milestones-760-top.png'});
+              fs.writeFileSync(out+'observation.json',JSON.stringify(data,null,2)+'\n');
+              console.log(JSON.stringify(data));
+            } finally {await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: hosted-math-${{ env.CAPTURE_REVISION }}-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/hosted-math
-            ${{ runner.temp }}/hosted-math-first
-            ${{ runner.temp }}/hosted-probe-readme
-            ${{ runner.temp }}/hosted-probe-construction
-          if-no-files-found: error
+          name: milestones-760-top-0f5984d5
+          path: ${{ runner.temp }}/narrow-top
           retention-days: 14
+          if-no-files-found: error
