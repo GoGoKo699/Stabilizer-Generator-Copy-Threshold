@@ -1,0 +1,19 @@
+# Stabilizer Generator Copy Threshold
+
+> Exact arithmetic-dependent copy onset and optimal subcritical confidence for direct extraction of one unsigned Weyl label from identical unknown pure stabilizer states.
+
+## Scientific routes
+- [README](README.md): problem, results, circuit overview, reading and reproduction routes.
+- [Scientific account](science/README.md): connected route through the model and findings.
+- [Model](science/model.md): prime p, n sites, one fresh k-copy packet, output nonzero unsigned label, Bayes/minimax and heralded scoring.
+- [Construction](science/construction.md): weighted Weyl commuting representation, Fourier character sampling, native Clifford circuit and resources.
+- [Converse](science/converse.md): arithmetic obstruction, conditional ensemble PSD dominance, sharp finite-size optimum, nonorthogonality.
+- [Extensions](science/extensions.md): one-qudit sharp conclusive probability, packet perturbation, and larger-budget conclusions and limitations.
+- [Related work](references/RELATED_WORK.md): comparison and attribution; [bibliography](references/references.bib).
+
+## Learning and reproduction
+- [Gottesman bridge](learning/GOTTESMAN_BRIDGE.md): one educational source, links and worked examples.
+- [Thirty milestones](learning/MILESTONES.md): background and narrative route.
+- [Verification](verification/README.md): commands, scope and interpretation of finite checks.
+
+Do not conflate a uniform sample including zero with a guaranteed nonzero answer. At the threshold, nonzero output has certainty of validity, with identity probability p^(-n). The theorem is not about complete stabilizer learning, arbitrary mixed states, or memory width across multiple packets.
